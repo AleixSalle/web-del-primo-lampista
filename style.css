@@ -54,14 +54,14 @@ a { color: inherit; }
 .cabecera-tel span:first-child { font: 600 13px/1 var(--texto); margin-right: 8px; }
 @media (min-width: 900px) { .cabecera-tel { display: block; } }
 
-/* ---------- franja de descuento (no bloquea nada) ---------- */
-.descuento { background: var(--cobre-txt); color: #fff; }
-.descuento .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; padding-bottom: 6px; }
-.descuento p { margin: 0; font-size: 15px; line-height: 1.3; }
-.descuento b { font-family: var(--titular); font-stretch: 75%; font-size: 22px; }
-.descuento .ph { outline-color: #F2C49F; background: rgba(255, 255, 255, .08); }
-.descuento-cond { font-size: 13px; }
-.descuento-boton { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--papel); color: var(--tinta); border-radius: 6px; font-weight: 700; text-decoration: none; }
+/* ---------- franja de campaña (bloque fijo, no bloquea nada) ---------- */
+.campana { background: var(--cobre-txt); color: #fff; }
+.campana .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; padding-bottom: 6px; }
+.campana p { margin: 0; font-size: 15px; line-height: 1.3; }
+.campana b { font-family: var(--titular); font-stretch: 75%; font-size: 22px; }
+.campana .ph { outline-color: #F2C49F; background: rgba(255, 255, 255, .08); }
+.campana-cond { font-size: 13px; }
+.campana-boton { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--papel); color: var(--tinta); border-radius: 6px; font-weight: 700; text-decoration: none; }
 
 /* ---------- portada ---------- */
 .portada {
@@ -240,8 +240,8 @@ html:not(.animar) { scroll-behavior: auto; }
 
 /* 1. Botones que se llenan de agua al pasar el cursor (o al tocarlos en el móvil).
       Una capa con crestas de ola sube desde abajo. */
-.boton, .averia, .descuento-boton { position: relative; overflow: hidden; isolation: isolate; }
-.boton::before, .averia::before, .descuento-boton::before {
+.boton, .averia, .campana-boton { position: relative; overflow: hidden; isolation: isolate; }
+.boton::before, .averia::before, .campana-boton::before {
   content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: 0; z-index: -1;
   background:
     radial-gradient(circle at 10px 10px, var(--relleno, #CFE0EE) 9px, transparent 9.5px) 0 0 / 20px 9px repeat-x,
@@ -249,12 +249,12 @@ html:not(.animar) { scroll-behavior: auto; }
   transform: translateY(102%);
   transition: transform .45s cubic-bezier(.3, .7, .3, 1);
 }
-.boton, .averia, .descuento-boton { --relleno: var(--agua-relleno, #CFE0EE); }
+.boton, .averia, .campana-boton { --relleno: var(--agua-relleno, #CFE0EE); }
 @media (hover: hover) {
-  .boton:hover::before, .averia:hover::before, .descuento-boton:hover::before { transform: translateY(0); }
+  .boton:hover::before, .averia:hover::before, .campana-boton:hover::before { transform: translateY(0); }
 }
-.boton:focus-visible::before, .averia:focus-visible::before, .descuento-boton:focus-visible::before,
-.boton:active::before, .averia:active::before, .descuento-boton:active::before { transform: translateY(0); transition-duration: .25s; }
+.boton:focus-visible::before, .averia:focus-visible::before, .campana-boton:focus-visible::before,
+.boton:active::before, .averia:active::before, .campana-boton:active::before { transform: translateY(0); transition-duration: .25s; }
 
 /* 2. La cabecera es una tubería: se llena de agua a medida que bajas por la página. */
 .caudal { position: absolute; left: 0; right: 0; bottom: -4px; height: 5px; pointer-events: none; display: none; }
@@ -276,53 +276,7 @@ html:not(.animar) { scroll-behavior: auto; }
 .animar .gotera.otra { animation: gotear 1.5s cubic-bezier(.55, 0, .9, .45) 1; }
 
 /* sin animación: todo en su estado final */
-html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.animar) .descuento-boton::before { transition: none; }
-
-/* ---------- pop-up de la oferta ---------- */
-.oferta {
-  width: min(92vw, 380px); padding: 0; overflow: visible;
-  border: 2px solid var(--tinta); border-radius: 8px;
-  background: var(--papel); color: var(--tinta);
-}
-.oferta::backdrop { background: rgba(22, 50, 79, .55); }
-.oferta-dentro { position: relative; padding: 30px 22px 22px; text-align: center; }
-.oferta-cerrar {
-  position: absolute; top: 12px; right: 12px; width: 38px; height: 38px;
-  display: grid; place-items: center; padding: 0;
-  border: 1.5px solid rgba(22, 50, 79, .18); border-radius: 50%;
-  background: var(--papel-2); color: var(--tinta);
-  cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
-}
-.oferta-cerrar svg { width: 14px; height: 14px; display: block; }
-.oferta-cerrar:hover { background: var(--tinta); border-color: var(--tinta); color: var(--papel); transform: rotate(90deg); }
-.oferta-cerrar:active { transform: rotate(90deg) scale(.92); }
-.oferta-cerrar:focus { outline: none; }
-.oferta-cerrar:focus-visible { outline: 2px solid var(--cobre-txt); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .oferta-cerrar, .oferta-cerrar:hover, .oferta-cerrar:active { transform: none; transition: none; } }
-.oferta-etiqueta { margin: 0; font: 700 13px/1 var(--texto); letter-spacing: .08em; text-transform: uppercase; color: var(--cobre-txt); }
-.oferta-cifra { position: relative; display: inline-block; margin: 10px 0 0; font-family: var(--titular); font-stretch: 75%; font-weight: 700; font-size: 92px; line-height: 1; }
-.oferta-texto { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
-.oferta-cond { margin: 0 0 20px; font-size: 14px; color: var(--tinta-2); }
-.oferta .botones { max-width: none; }
-.oferta .boton { min-height: 54px; font-size: 17px; }
-
-/* salpicadura de gotas (en vez de confeti) */
-.salpicadura { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
-.salpicadura i {
-  position: absolute; left: -5px; top: -7px; width: 10px; height: 14px;
-  background: var(--agua); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  opacity: 0;
-}
-.salpicadura i.clara { background: #8DB7DA; }
-.animar .oferta[open] { animation: aparecer .3s ease-out; }
-.animar .oferta[open] .salpicadura i { animation: salpicar .9s var(--d) cubic-bezier(.2, .7, .4, 1) forwards; }
-@keyframes aparecer { from { opacity: 0; transform: scale(.94); } }
-@keyframes salpicar {
-  0%   { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scale(.4); }
-  70%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
-}
+html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.animar) .campana-boton::before { transition: none; }
 
 /* ---------- vídeo en pantalla que se endereza con el scroll ---------- */
 .pantalla-seccion { overflow: hidden; }

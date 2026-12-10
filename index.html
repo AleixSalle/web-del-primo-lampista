@@ -32,11 +32,11 @@
         <div class="caudal" aria-hidden="true"><span></span></div>
     </header>
 
-    <!-- Descuento (ejemplo) -->
-    <aside class="descuento" aria-label="Descuento">
+    <!-- Campaña de revisión (sin descuentos ni ventanas emergentes) -->
+    <aside class="campana" aria-label="Campaña de revisión">
         <div class="contenedor">
-            <p><b>−25 %</b> en tu primera reparación <span class="descuento-cond">· en mano de obra, hasta el 31/01</span></p>
-            <a class="descuento-boton" href="https://wa.me/34000000000?text=Hola%2C%20quiero%20el%2025%20%25%20de%20descuento%20en%20mi%20primera%20reparaci%C3%B3n.">Pedirlo</a>
+            <p><b>Revisión antes de las fiestas</b> <span class="campana-cond">· luces, enchufes, grifos y cisterna en una sola visita</span></p>
+            <a class="campana-boton" href="#servicios">Qué reviso</a>
         </div>
     </aside>
 
@@ -264,21 +264,6 @@
         </div>
     </footer>
 
-    <!-- Oferta al abrir la web: se cierra con la ✕, con Esc o pulsando fuera -->
-    <dialog class="oferta" id="oferta" aria-labelledby="oferta-titulo">
-        <div class="oferta-dentro">
-            <button class="oferta-cerrar" type="button" aria-label="Cerrar la oferta"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-            <p class="oferta-etiqueta">Oferta de bienvenida</p>
-            <p class="oferta-cifra" id="oferta-titulo"><span class="salpicadura" aria-hidden="true"></span>−25 %</p>
-            <p class="oferta-texto">en tu primera reparación</p>
-            <p class="oferta-cond">En mano de obra, hasta el 31/01. Dilo al llamar o pídelo por WhatsApp.</p>
-            <div class="botones">
-                <a class="boton boton-llamar" href="tel:+34000000000">Llamar · 000 000 000</a>
-                <a class="boton boton-wa" href="https://wa.me/34000000000?text=Hola%2C%20quiero%20el%2025%20%25%20de%20descuento%20en%20mi%20primera%20reparaci%C3%B3n.">Pedirlo por WhatsApp</a>
-            </div>
-        </div>
-    </dialog>
-
     <nav class="barra" aria-label="Contacto rápido">
         <a class="boton boton-llamar" href="tel:+34000000000">Llamar</a>
         <a class="boton boton-wa" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20una%20aver%C3%ADa.%20Te%20mando%20una%20foto%3A">WhatsApp</a>
@@ -288,32 +273,6 @@
         (function () {
             var animar = document.documentElement.classList.contains('animar');
 
-            // Oferta: se abre al poco de cargar (sin tapar la carga de la página).
-            var oferta = document.getElementById('oferta');
-            var salpicar = function () {
-                // Salpicadura de gotas de agua alrededor del "−25 %".
-                var caja = oferta.querySelector('.salpicadura');
-                caja.innerHTML = '';
-                for (var i = 0; i < 22; i++) {
-                    var angulo = (-170 + Math.random() * 160) * Math.PI / 180;
-                    var distancia = 60 + Math.random() * 90;
-                    var gota = document.createElement('i');
-                    gota.style.setProperty('--x', Math.cos(angulo) * distancia + 'px');
-                    gota.style.setProperty('--y', Math.sin(angulo) * distancia + 30 + 'px');
-                    gota.style.setProperty('--r', (angulo * 180 / Math.PI - 90) + 'deg');
-                    gota.style.setProperty('--d', Math.round(Math.random() * 120) + 'ms');
-                    if (i % 4 === 0) gota.className = 'clara';
-                    caja.appendChild(gota);
-                }
-            };
-            if (oferta && typeof oferta.showModal === 'function') {
-                oferta.querySelector('.oferta-cerrar').addEventListener('click', function () { oferta.close(); });
-                oferta.addEventListener('click', function (e) { if (e.target === oferta) oferta.close(); }); // clic fuera
-                setTimeout(function () {
-                    oferta.showModal();
-                    if (animar) salpicar();
-                }, 1200);
-            }
             var esquema = document.querySelector('.esquema');
             var ultima = 0;
             var verEsquema = function () {
