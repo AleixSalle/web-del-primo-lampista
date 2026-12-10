@@ -1,13 +1,14 @@
 # Taller Primo · web-del-primo
 
-Web estática de un taller ficticio de **reparación y mantenimiento de bicicletas**. Es un proyecto de práctica de HTML y CSS: sin frameworks, sin JavaScript y sin dependencias externas.
+Web estática para el **taller de lampistería (fontanería) de un familiar**, el primo. Está hecha solo con HTML y CSS: sin frameworks, sin JavaScript y sin dependencias externas.
 
-> ⚠️ **Todo el contenido es ficticio.** Los precios, el horario, el teléfono, el correo y la dirección están inventados y no corresponden a ningún negocio ni persona real. El formulario de contacto es una simulación y no envía ni guarda datos.
+> ⚠️ **Contenido provisional.** Los datos de contacto, los precios y el horario son de ejemplo y no corresponden todavía a un negocio real. El formulario de contacto es una simulación y no envía ni guarda datos. Consulta [Estado del contenido y pendientes](#estado-del-contenido-y-pendientes).
 
 ---
 
 ## Contenido
 
+- [Objetivo](#objetivo)
 - [Qué incluye](#qué-incluye)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Cómo verla en local](#cómo-verla-en-local)
@@ -16,7 +17,13 @@ Web estática de un taller ficticio de **reparación y mantenimiento de biciclet
 - [Diseño: paleta y tipografía](#diseño-paleta-y-tipografía)
 - [Ilustraciones](#ilustraciones)
 - [Convenciones de código](#convenciones-de-código)
-- [Pendiente y posibles mejoras](#pendiente-y-posibles-mejoras)
+- [Estado del contenido y pendientes](#estado-del-contenido-y-pendientes)
+
+---
+
+## Objetivo
+
+Dar presencia en Internet a un taller pequeño que hasta ahora depende del boca a boca. La web explica qué trabajos hace el taller, cómo se trabaja con él, cuánto cuesta orientativamente, cuándo abre y cómo contactar.
 
 ---
 
@@ -30,28 +37,21 @@ Una página larga dividida en secciones, enlazadas desde el menú y el pie:
 
 | Sección | Ancla | Qué muestra |
 | --- | --- | --- |
-| Portada | — | Título, lema, botones de acción e ilustración del taller |
-| Bloque promocional | — | Aviso para revisar la bici antes de volver a usarla |
-| Servicios | `#servicios` | Seis trabajos agrupados en ruedas y neumáticos, frenos y transmisión, y revisiones generales |
-| Proceso | `#proceso` | Las cuatro etapas del servicio: revisión, presupuesto, reparación y recogida |
-| Ejemplos | `#ejemplos` | Galería con bicicletas de ciudad, de montaña y de carretera |
+| Portada | — | Título, lema, botones de acción e ilustración |
+| Bloque promocional | — | Mensaje destacado o promoción del taller |
+| Servicios | `#servicios` | Los trabajos del taller, agrupados por tipo (tres grupos de dos servicios) |
+| Proceso | `#proceso` | Las cuatro etapas del servicio, en orden |
+| Ejemplos | `#ejemplos` | Galería de tres ejemplos de trabajo con ilustración |
 | Precios | `#precios` | Tabla de precios de referencia (solo mano de obra) |
 | Horario | `#horario` | Tabla semanal con el estado abierto o cerrado de cada día |
 | Sobre el taller | `#taller` | Cómo trabaja el taller y a quién atiende |
 | Preguntas | `#preguntas` | Preguntas frecuentes en lista de definición |
-| Contacto | `#contacto` | Datos de contacto ficticios |
+| Contacto | `#contacto` | Teléfono, correo y dirección |
 | Formulario | `#formulario` | Formulario de consulta (simulado) |
 
-### `consejos.html` — consejos de mantenimiento
+### `consejos.html` — consejos para el cliente
 
-Cuatro hábitos para cuidar la bicicleta, cada uno con su propia ancla:
-
-- `#neumaticos`: revisar la presión.
-- `#cadena`: mantenerla limpia y con poco aceite.
-- `#frenos`: probarlos antes de salir.
-- `#guardado`: guardarla en un sitio seco.
-
-Incluye un enlace de vuelta a la página principal y enlaces cruzados a servicios, proceso y contacto.
+Página con cuatro consejos de mantenimiento, cada uno con su propia ancla. Incluye un enlace de vuelta a la página principal y enlaces cruzados a servicios, proceso y contacto.
 
 ---
 
@@ -64,10 +64,10 @@ web-del-primo/
 ├── style.css         # Hoja de estilos única para toda la web
 ├── README.md
 └── img/
-    ├── portada.svg   # Ilustración de la portada (bici en un soporte de taller)
-    ├── ciudad.svg    # Bicicleta de ciudad
-    ├── montana.svg   # Bicicleta de montaña
-    └── carretera.svg # Bicicleta de carretera
+    ├── portada.svg   # Ilustración de la portada (provisional)
+    ├── ciudad.svg    # Ilustración de ejemplo 1 (provisional)
+    ├── montana.svg   # Ilustración de ejemplo 2 (provisional)
+    └── carretera.svg # Ilustración de ejemplo 3 (provisional)
 ```
 
 Las páginas HTML cargan las imágenes desde la carpeta `img/` (por ejemplo, `img/portada.svg`), así que esa carpeta debe existir con ese nombre y en esa ubicación.
@@ -122,13 +122,13 @@ La web se ha construido pensando en la accesibilidad desde el HTML:
 - Cada campo del formulario tiene su `<label>` asociado, y el aviso de simulación se vincula al formulario con `aria-describedby`.
 - Foco de teclado visible en enlaces, botones y campos, con un contorno de color adaptado a cada fondo.
 - El estado abierto o cerrado del horario se indica con texto, no solo con color.
-- Los elementos decorativos (sello «PF», números de las etapas) se ocultan a los lectores de pantalla con `aria-hidden`.
+- Los elementos decorativos (el sello de la cabecera y los números de las etapas) se ocultan a los lectores de pantalla con `aria-hidden`.
 
 ---
 
 ## Diseño: paleta y tipografía
 
-La identidad visual evoca un taller de bicis: azul de taller, amarillo de cinta de manillar y líneas punteadas que recuerdan una cadena.
+El azul de taller es el color principal, el amarillo se usa como acento y las líneas punteadas aparecen como detalle decorativo en títulos, cabecera y pie.
 
 | Variable | Color | Uso |
 | --- | --- | --- |
@@ -147,9 +147,9 @@ La identidad visual evoca un taller de bicis: azul de taller, amarillo de cinta 
 
 ## Ilustraciones
 
-Las cuatro ilustraciones son archivos **SVG** originales (vectoriales, ligeros y escalables), creados para este proyecto con ayuda de IA ([Claude](https://www.anthropic.com/claude), de Anthropic). Todas usan viewBox `0 0 400 260` y los colores de la paleta de la web.
+Las cuatro ilustraciones son archivos **SVG** originales (vectoriales, ligeros y escalables), creados para este proyecto con ayuda de IA ([Claude](https://www.anthropic.com/claude), de Anthropic). Todas usan `viewBox="0 0 400 260"` y los colores de la paleta de la web, y llevan `<title>` y `<desc>` para lectores de pantalla.
 
-Las bicicletas de ciudad, montaña y carretera son ilustraciones de muestra, **no trabajos reales** del taller. Así se indica en la propia web mediante un crédito bajo cada imagen.
+Son ilustraciones de muestra, **no trabajos reales** del taller, y así se indica bajo cada imagen de la galería. Ahora mismo son provisionales (ver el apartado siguiente).
 
 ---
 
@@ -162,14 +162,34 @@ Las bicicletas de ciudad, montaña y carretera son ilustraciones de muestra, **n
 
 ---
 
-## Pendiente y posibles mejoras
+## Estado del contenido y pendientes
 
-- [ ] **Unificar el nombre del taller.** Hoy conviven «Taller Primo» (títulos, cabecera, `consejos.html`) y «Taller Piñón Fijo» (pie de `index.html`, sección «Sobre el taller», comentario de `style.css` y correo de ejemplo). El sello «PF» corresponde a «Piñón Fijo».
-- [ ] Añadir un enlace a `#ejemplos` y `#taller` en el menú, ya que ahora solo se llega a esas secciones bajando por la página.
-- [ ] Sustituir los datos ficticios (contacto, horario y precios) cuando el negocio sea real.
+La **estructura, el diseño y el código** de la web ya están hechos y sirven para un taller de lampistería. Lo que falta es adaptar el **contenido**: los textos, las ilustraciones y varios nombres internos proceden de una plantilla con temática de taller de bicicletas y hay que sustituirlos.
+
+### Contenido por adaptar
+
+- [ ] Reescribir los textos de servicios, proceso, preguntas frecuentes, «Sobre el taller», bloque promocional y tabla de precios con los trabajos reales de lampistería.
+- [ ] Reescribir `consejos.html`: ahora trata sobre cuidado de bicicletas, y sus anclas (`#neumaticos`, `#cadena`, `#frenos`, `#guardado`) hay que renombrarlas.
+- [ ] Sustituir las cuatro ilustraciones por otras de lampistería (o por fotos reales), con sus textos `alt`, `<title>`, `<desc>` y créditos, y renombrar los archivos (`ciudad.svg`, `montana.svg`, `carretera.svg`).
+- [ ] Cambiar las opciones del desplegable «Tipo de servicio» del formulario (`pinchazo`, `frenos`, `cambios`…).
+- [ ] Actualizar el `<title>` y la `meta description` de ambas páginas, que mencionan bicicletas.
+- [ ] Limpiar los comentarios de `style.css` con referencias a bicis («cinta de manillar», «como una cadena»).
+
+### Nombre y marca
+
+- [ ] Unificar el nombre en **Taller Primo**. Quedan restos de «Piñón Fijo» en el pie de `index.html`, en la sección «Sobre el taller», en el comentario inicial de `style.css` y en el correo de ejemplo (`hola@pinonfijo.example`).
+- [ ] Cambiar las iniciales «PF» del sello de la cabecera por las del nombre definitivo.
+
+### Datos reales
+
+- [ ] Sustituir teléfono, correo, dirección, horario y precios de ejemplo por los reales del taller.
+- [ ] Retirar los avisos de «datos ficticios» y de «simulación» cuando ya no apliquen.
+
+### Mejoras posibles
+
+- [ ] Añadir enlaces a `#ejemplos` y `#taller` en el menú, ya que ahora solo se llega bajando por la página.
 - [ ] Sustituir el formulario simulado por uno funcional (servicio de formularios o backend).
-- [ ] Añadir un mapa y las indicaciones para llegar, como anuncia la sección de contacto.
-- [ ] Más páginas de consejos o un pequeño blog de mantenimiento.
+- [ ] Añadir un mapa e indicaciones para llegar, como anuncia la sección de contacto.
 - [ ] Añadir `favicon`, metadatos para redes sociales (Open Graph) y un archivo `LICENSE`.
 
 ---
