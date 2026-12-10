@@ -3,58 +3,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taller del Primo - Mecánica y Mantenimiento</title>
+    <title>Lampistería del Primo · Lampista en Barcelona · Fugas, atascos y averías de agua</title>
+    <meta name="description" content="Lampista en Barcelona: fugas, atascos, termos y averías de agua. Llama o manda una foto por WhatsApp.">
+    <script>
+        // Las animaciones solo se activan si el sistema no pide reducir movimiento
+        // (en la maqueta también con #anim, para poder enseñarlas).
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash === '#anim') {
+            document.documentElement.classList.add('animar');
+        }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Crect x=%221.5%22 y=%221.5%22 width=%2231%22 height=%2231%22 fill=%22%23F4EFE6%22 stroke=%22%2316324F%22 stroke-width=%223%22/%3E%3Cpath d=%22M8 25V15h10v-5h8%22 fill=%22none%22 stroke=%22%23B4622D%22 stroke-width=%224%22/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Cabecera general -->
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <div class="aviso-maqueta">DEMO · teléfono, NIF, dirección, precios y reseñas son datos de ejemplo, no reales</div>
+    <button class="demo" type="button" onclick="location.hash = 'anim'; location.reload();">▶ Ver animación (demo)</button>
+
+    <!-- Cabecera -->
     <header class="cabecera">
-        <div class="cabecera-contenido">
-            <span class="logo">Taller del Primo</span>
-            <nav class="navegacion">
-                <a href="#inicio">Inicio</a>
-                <a href="#contacto">Contacto</a>
-            </nav>
+        <div class="contenedor">
+            <a class="marca" href="#contenido">
+                <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" fill="none" stroke="#16324F" stroke-width="2.5"/><path d="M8 25V15h10v-5h8" fill="none" stroke="#B4622D" stroke-width="4"/><path d="M18 6l4 4-4 4zM26 6l-4 4 4 4z" fill="#16324F"/></svg>
+                <b>Lampistería del Primo</b>
+            </a>
+            <a class="cabecera-tel" href="tel:+34000000000"><span>Llama:</span><span>000 000 000</span></a>
         </div>
+        <div class="caudal" aria-hidden="true"><span></span></div>
     </header>
 
-    <!-- Contenido principal -->
-    <main id="inicio">
+    <!-- Descuento (ejemplo) -->
+    <aside class="descuento" aria-label="Descuento">
+        <div class="contenedor">
+            <p><b>−25 %</b> en tu primera reparación <span class="descuento-cond">· en mano de obra, hasta el 31/01</span></p>
+            <a class="descuento-boton" href="https://wa.me/34000000000?text=Hola%2C%20quiero%20el%2025%20%25%20de%20descuento%20en%20mi%20primera%20reparaci%C3%B3n.">Pedirlo</a>
+        </div>
+    </aside>
+
+    <main id="contenido">
+        <!-- Portada -->
         <section class="portada">
-            <div class="portada-contenido">
-                <h1>Reparación y mantenimiento integral del automóvil</h1>
-                <p>
-                    Mecánica rápida, diagnosis electrónica y revisiones pre-ITV con total 
-                    transparencia y presupuesto sin compromiso.
-                </p>
-                <div class="portada-botones">
-                    <a href="#contacto" class="btn-principal">Pedir cita o presupuesto</a>
-                    <a href="tel:+34600000000" class="btn-secundario">Llamar al taller</a>
+            <div class="contenedor">
+                <div>
+                    <p class="portada-zona">Lampista en Barcelona y alrededores</p>
+                    <h1 class="titular">¿<span class="fuga">Fuga<span class="gotera" aria-hidden="true"></span></span>, atasco o sin agua caliente?</h1>
+                    <p class="portada-sub">Llámame o mándame una foto por WhatsApp y lo miramos.</p>
+                    <p class="portada-horario">Lunes a sábado, de 8 a 20 h · Urgencias 24 h</p>
+
+                    <div class="botones">
+                        <a class="boton boton-llamar" id="llamar" href="tel:+34000000000" aria-label="Llamar al 000 000 000"><span class="numero">000 000 000</span></a>
+                        <a class="boton boton-wa" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20una%20aver%C3%ADa.%20Te%20mando%20una%20foto%3A">WhatsApp <span>· mándame una foto</span></a>
+                    </div>
+
+                    <a class="resenas-enlace" href="#resenas">4,9 en Google · 120 reseñas (ejemplo)</a>
+                </div>
+
+                <figure class="esquema">
+                    <div class="lienzo">
+                    <svg viewBox="0 0 420 300" role="img" aria-labelledby="esquema-titulo">
+                        <title id="esquema-titulo">Esquema bajo el fregadero: fuga en la unión del latiguillo del agua fría con la llave de escuadra, se cierra la llave de escuadra y queda arreglado</title>
+                        <defs>
+                            <pattern id="rayado" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#16324F" stroke-width="1.2" opacity=".35"/></pattern>
+                            <path id="gota" d="M7 0C5 4 1 7.5 1 11.2a6 6 0 0 0 12 0C13 7.5 9 4 7 0Z" fill="#2B6FA8"/>
+                        </defs>
+                        <!-- suelo y pared -->
+                        <rect x="0" y="280" width="420" height="20" fill="url(#rayado)"/>
+                        <line x1="0" y1="280" x2="420" y2="280" stroke="#16324F" stroke-width="2.5"/>
+                        <rect x="380" y="0" width="40" height="280" fill="url(#rayado)"/>
+                        <line x1="380" y1="0" x2="380" y2="280" stroke="#16324F" stroke-width="2.5"/>
+                        <!-- mueble (contra la pared), fregadero y grifo -->
+                        <rect x="70" y="130" width="310" height="150" fill="none" stroke="#16324F" stroke-width="1.5" stroke-dasharray="6 5"/>
+                        <path d="M70 90h240l-16 40H86z" fill="#F4EFE6" stroke="#16324F" stroke-width="2.5"/>
+                        <path d="M270 90V40h30v14" fill="none" stroke="#16324F" stroke-width="5" stroke-linecap="round"/>
+                        <!-- colas del grifo (ocultas tras la pila: discontinuas) -->
+                        <path d="M264 90v40M276 90v40" stroke="#16324F" stroke-width="2" stroke-dasharray="3 3"/>
+                        <!-- desagüe: sifón en U que retiene agua y sale a la bajante -->
+                        <path d="M175 130V200a16 16 0 0 1-32 0V182H40" fill="none" stroke="#16324F" stroke-width="6" stroke-linejoin="round"/>
+                        <path d="M40 150V280" stroke="#16324F" stroke-width="9"/>
+                        <!-- agua caliente (izquierda, cobre) -->
+                        <path d="M380 230H250" fill="none" stroke="#B4622D" stroke-width="7"/>
+                        <path d="M250 221C232 192 282 160 264 130" fill="none" stroke="#B4622D" stroke-width="4"/>
+                        <circle cx="250" cy="230" r="9" fill="#F4EFE6" stroke="#B4622D" stroke-width="3"/>
+                        <!-- agua fría (derecha, tinta) con la llave de escuadra que se cierra -->
+                        <path d="M380 196H290" fill="none" stroke="#16324F" stroke-width="7"/>
+                        <path d="M290 187C306 166 268 152 276 130" fill="none" stroke="#16324F" stroke-width="4"/>
+                        <circle cx="290" cy="196" r="9" fill="#F4EFE6" stroke="#16324F" stroke-width="3"/>
+                        <!-- fuga en la unión del latiguillo -->
+                        <circle cx="288" cy="184" r="16" fill="none" stroke="#9A4F1F" stroke-width="2" stroke-dasharray="4 4"/>
+                        <!-- rótulos -->
+                        <g font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="13">
+                            <text x="14" y="24" fill="#16324F">AF · AGUA FRÍA</text>
+                            <text x="14" y="42" fill="#9A4F1F">ACS · AGUA CALIENTE</text>
+                            <text x="322" y="160" font-size="15" fill="#9A4F1F">FUGA</text>
+                        </g>
+                        <line x1="320" y1="164" x2="302" y2="178" stroke="#9A4F1F" stroke-width="1.2"/>
+                    </svg>
+                    <!-- piezas animadas: van en HTML para que las anime la GPU sin bloquear la página -->
+                    <span class="palanca" aria-hidden="true"></span>
+                    <span class="gota-cae g1" aria-hidden="true"><svg viewBox="0 0 14 18"><use href="#gota"/></svg></span>
+                    <span class="gota-cae g2" aria-hidden="true"><svg viewBox="0 0 14 18"><use href="#gota"/></svg></span>
+                    <span class="sello" aria-hidden="true"><svg viewBox="0 0 132 36"><rect x="1.5" y="1.5" width="129" height="33" fill="#F4EFE6" stroke="#276A5C" stroke-width="3"/><text x="66" y="25" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-weight="700" font-size="19" letter-spacing="1.5" fill="#276A5C">ARREGLADO</text></svg></span>
+                    </div>
+                    <ol class="historia">
+                        <li><a href="tel:+34000000000">Llamas</a><small>o me mandas una foto</small></li>
+                        <li>Voy<small>cierro la llave y reparo</small></li>
+                        <li class="fin">Arreglado</li>
+                    </ol>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Qué te pasa -->
+        <section class="seccion" id="averias">
+            <div class="contenedor">
+                <h2 class="titular">¿Qué te pasa?</h2>
+                <p class="entrada">Toca lo que te pasa y se abre WhatsApp con el mensaje escrito. Añade una foto y te contesto enseguida.</p>
+                <div class="averias">
+                    <a class="averia averia-fuga" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20una%20fuga%20de%20agua.%20Te%20mando%20una%20foto%3A">Tengo una fuga</a>
+                    <a class="averia" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20un%20atasco.%20Te%20mando%20una%20foto%3A">Atasco o desagüe</a>
+                    <a class="averia" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20un%20problema%20con%20el%20termo.%20Te%20mando%20una%20foto%3A">Termo</a>
+                    <a class="averia" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20un%20grifo%20que%20gotea.%20Te%20mando%20una%20foto%3A">Grifo que gotea</a>
+                    <a class="averia" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20un%20problema%20con%20la%20cisterna.%20Te%20mando%20una%20foto%3A">Cisterna</a>
+                    <a class="averia" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20una%20aver%C3%ADa.%20Te%20mando%20una%20foto%3A">Otra cosa</a>
+                </div>
+                <p class="nota-pendiente">También instalaciones nuevas, cambio de bañera por plato de ducha y reformas pequeñas de baño y cocina.</p>
+            </div>
+        </section>
+
+        <!-- Lo que cobro -->
+        <section class="seccion" id="precios">
+            <div class="contenedor">
+                <h2 class="titular">Lo que cobro</h2>
+                <dl class="precios">
+                    <div><dt>Desplazamiento</dt><dd>30 €</dd></div>
+                    <div><dt>Urgencia fuera de horario</dt><dd>+ 50 €</dd></div>
+                    <div><dt>¿Presupuesto antes de empezar?</dt><dd>Sí, sin coste</dd></div>
+                    <div><dt>Cómo se paga</dt><dd>Al terminar: efectivo, Bizum o tarjeta</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Trabajos -->
+        <section class="seccion" id="trabajos">
+            <div class="contenedor">
+                <h2 class="titular">Trabajos hechos</h2>
+                <div class="material"><strong>Aquí irán fotos de trabajos</strong>Antes y después de reparaciones reales.</div>
+            </div>
+        </section>
+
+        <!-- Reseñas -->
+        <section class="seccion" id="resenas">
+            <div class="contenedor">
+                <h2 class="titular">Reseñas en Google</h2>
+                <blockquote class="resena"><p>«Se me rompió el latiguillo un domingo y en una hora lo tenía arreglado. Me dijo el precio antes de empezar.»</p><cite>Reseña de ejemplo · Google</cite></blockquote>
+                <blockquote class="resena"><p>«Le mandé una foto del termo por WhatsApp y vino ya con la pieza.»</p><cite>Reseña de ejemplo · Google</cite></blockquote>
+                <p>Reseñas inventadas para la demo: en la web real irán las de la ficha de Google.</p>
+            </div>
+        </section>
+
+        <!-- Zona y quién soy -->
+        <section class="seccion" id="zona">
+            <div class="contenedor dos">
+                <div>
+                    <h2 class="titular">Dónde trabajo</h2>
+                    <ul class="municipios">
+                        <li>Barcelona</li><li>L'Hospitalet</li><li>Badalona</li>
+                        <li>Cornellà</li><li>Esplugues</li><li>Sant Adrià</li>
+                    </ul>
+                    <p>¿No sale tu zona? Pregúntame igualmente.</p>
+                </div>
+                <div>
+                    <h2 class="titular">Quién soy</h2>
+                    <div class="foto">Aquí irá una foto del lampista o de la furgoneta</div>
+                    <p>Soy Jordi, el primo. El teléfono lo cojo yo y a tu casa voy yo. Te explico qué ha pasado y cómo evitar que vuelva a pasar.</p>
+                    <p>Instalador autorizado nº 000000 (ejemplo)</p>
                 </div>
             </div>
         </section>
-        <section id="servicios" class="servicios">
-            <h2>Nuestros servicios</h2>
-            <div class="servicios-lista">
-                <article class="servicio">
-                    <h3>Mecánica rápida</h3>
-                    <p>Cambio de aceite, filtros, frenos y neumáticos en el día.</p>
-                </article>
-                <article class="servicio">
-                    <h3>Diagnosis electrónica</h3>
-                    <p>Leemos las averías de la centralita y te explicamos qué pasa.</p>
-                </article>
-                <article class="servicio">
-                    <h3>Revisión pre-ITV</h3>
-                    <p>Revisamos tu coche antes de la ITV para que pase a la primera.</p>
-                </article>
+
+        <!-- Preguntas -->
+        <section class="seccion" id="preguntas">
+            <div class="contenedor">
+                <h2 class="titular">Preguntas</h2>
+                <details class="pregunta"><summary>Tengo una fuga ahora mismo. ¿Qué hago mientras llegas?</summary><p>Cierra la llave de paso general, que suele estar junto al contador o en la cocina. Si el agua llega a enchufes o aparatos, baja el interruptor general de la luz. Luego llámame.</p></details>
+                <details class="pregunta"><summary>¿Cobras el desplazamiento?</summary><p>Sí, 30 €. Si hacemos la reparación, ya va incluido en el precio.</p></details>
+                <details class="pregunta"><summary>¿Vienes por la noche o en fin de semana?</summary><p>Sí, para urgencias. Fuera de horario hay un recargo de 50 €, y te lo digo antes de ir.</p></details>
+                <details class="pregunta"><summary>¿Me das factura?</summary><p>Sí, siempre. Y si lo necesitas para el seguro, te preparo el informe con fotos.</p></details>
+            </div>
+        </section>
+
+        <!-- Cierre -->
+        <section class="seccion cierre">
+            <div class="contenedor">
+                <h2 class="titular">¿Te cae agua? Llámame.</h2>
+                <div class="botones">
+                    <a class="boton boton-llamar" href="tel:+34000000000" aria-label="Llamar al 000 000 000"><span class="numero">000 000 000</span></a>
+                    <a class="boton boton-wa" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20una%20aver%C3%ADa.%20Te%20mando%20una%20foto%3A">WhatsApp con foto</a>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Destino válido para la llamada a la acción -->
-    <footer id="contacto" class="pie">
-        <p><strong>Contacto:</strong> Tel. 600 000 000 · Calle del Taller, 12 · Lunes a Viernes de 8:00 a 18:00</p>
+    <footer class="pie">
+        <div class="contenedor">
+            <span>Lampistería del Primo · Jordi Ejemplo · NIF 00000000T · C/ de l'Exemple, 0 · 08000 Barcelona</span>
+            <span><a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a></span>
+        </div>
     </footer>
+
+    <!-- Oferta al abrir la web: se cierra con la ✕, con Esc o pulsando fuera -->
+    <dialog class="oferta" id="oferta" aria-labelledby="oferta-titulo">
+        <div class="oferta-dentro">
+            <button class="oferta-cerrar" type="button" aria-label="Cerrar la oferta">×</button>
+            <p class="oferta-etiqueta">Oferta de bienvenida</p>
+            <p class="oferta-cifra" id="oferta-titulo"><span class="salpicadura" aria-hidden="true"></span>−25 %</p>
+            <p class="oferta-texto">en tu primera reparación</p>
+            <p class="oferta-cond">En mano de obra, hasta el 31/01. Dilo al llamar o pídelo por WhatsApp.</p>
+            <div class="botones">
+                <a class="boton boton-llamar" href="tel:+34000000000">Llamar · 000 000 000</a>
+                <a class="boton boton-wa" href="https://wa.me/34000000000?text=Hola%2C%20quiero%20el%2025%20%25%20de%20descuento%20en%20mi%20primera%20reparaci%C3%B3n.">Pedirlo por WhatsApp</a>
+            </div>
+        </div>
+    </dialog>
+
+    <nav class="barra" aria-label="Contacto rápido">
+        <a class="boton boton-llamar" href="tel:+34000000000">Llamar</a>
+        <a class="boton boton-wa" href="https://wa.me/34000000000?text=Hola%2C%20tengo%20una%20aver%C3%ADa.%20Te%20mando%20una%20foto%3A">WhatsApp</a>
+    </nav>
+
+    <script>
+        (function () {
+            var animar = document.documentElement.classList.contains('animar');
+
+            // Oferta: se abre al poco de cargar (sin tapar la carga de la página).
+            var oferta = document.getElementById('oferta');
+            var salpicar = function () {
+                // Salpicadura de gotas de agua alrededor del "−25 %".
+                var caja = oferta.querySelector('.salpicadura');
+                caja.innerHTML = '';
+                for (var i = 0; i < 22; i++) {
+                    var angulo = (-170 + Math.random() * 160) * Math.PI / 180;
+                    var distancia = 60 + Math.random() * 90;
+                    var gota = document.createElement('i');
+                    gota.style.setProperty('--x', Math.cos(angulo) * distancia + 'px');
+                    gota.style.setProperty('--y', Math.sin(angulo) * distancia + 30 + 'px');
+                    gota.style.setProperty('--r', (angulo * 180 / Math.PI - 90) + 'deg');
+                    gota.style.setProperty('--d', Math.round(Math.random() * 120) + 'ms');
+                    if (i % 4 === 0) gota.className = 'clara';
+                    caja.appendChild(gota);
+                }
+            };
+            if (oferta && typeof oferta.showModal === 'function') {
+                oferta.querySelector('.oferta-cerrar').addEventListener('click', function () { oferta.close(); });
+                oferta.addEventListener('click', function (e) { if (e.target === oferta) oferta.close(); }); // clic fuera
+                setTimeout(function () {
+                    oferta.showModal();
+                    if (animar) salpicar();
+                }, 1200);
+            }
+            var esquema = document.querySelector('.esquema');
+            var ultima = 0;
+            var verEsquema = function () {
+                ultima = Date.now();
+                esquema.classList.add('visible');
+                document.body.classList.add('esquema-visto');
+            };
+
+            if (!('IntersectionObserver' in window)) {
+                verEsquema();
+                document.querySelectorAll('.seccion').forEach(function (s) { s.classList.add('vista'); });
+                return;
+            }
+
+            // El esquema cuenta el proceso cuando aparece en pantalla.
+            new IntersectionObserver(function (entradas, obs) {
+                entradas.forEach(function (e) { if (e.isIntersecting) { verEsquema(); obs.disconnect(); } });
+            }, { threshold: 0.4 }).observe(esquema);
+
+            // Bajo cada título se instala un tramo de tubería cuando el título entra en pantalla.
+            var obsTitulos = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.closest('.seccion').classList.add('vista'); obsTitulos.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -15% 0px' });
+            document.querySelectorAll('.seccion h2').forEach(function (h) { obsTitulos.observe(h); });
+
+            // En iPhone, :active solo funciona si hay algún listener de toque.
+            document.addEventListener('touchstart', function () {}, { passive: true });
+
+            if (!animar) return;
+
+            // La tubería de la cabecera se llena de agua al bajar por la página.
+            var agua = document.querySelector('.caudal span');
+            var pendiente = false;
+            var llenar = function () {
+                var max = document.documentElement.scrollHeight - innerHeight;
+                agua.style.transform = 'scaleX(' + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ')';
+                pendiente = false;
+            };
+            var pedir = function () {
+                if (!pendiente) { pendiente = true; requestAnimationFrame(llenar); }
+            };
+            addEventListener('scroll', pedir, { passive: true });
+            addEventListener('resize', pedir);
+            document.addEventListener('toggle', pedir, true); // al abrir o cerrar una pregunta cambia la altura
+            llenar();
+
+            // Reinicia la animación CSS de un elemento.
+            var reiniciar = function (el) {
+                el.style.animation = 'none';
+                void el.offsetWidth;
+                el.style.animation = '';
+            };
+
+            // Cursor sobre "Fuga": cae otra gota (como mucho una cada 1,5 s).
+            var gotera = document.querySelector('.gotera');
+            var ultimaGota = 0;
+            document.querySelector('.fuga').addEventListener('pointerenter', function (e) {
+                if (e.pointerType !== 'mouse' || Date.now() - ultimaGota < 1500) return;
+                ultimaGota = Date.now();
+                gotera.classList.add('otra');
+                reiniciar(gotera);
+            });
+
+            // Cursor sobre el dibujo: se repite la fuga y la reparación (no toca los textos de debajo,
+            // así "Llamas" nunca se atenúa justo antes de pulsarlo).
+            var piezas = esquema.querySelectorAll('.gota-cae, .palanca, .sello');
+            document.querySelector('.lienzo').addEventListener('pointerenter', function (e) {
+                if (e.pointerType !== 'mouse' || !esquema.classList.contains('visible') || Date.now() - ultima < 4200) return;
+                ultima = Date.now();
+                piezas.forEach(reiniciar);
+            });
+        })();
+    </script>
 </body>
 </html>
