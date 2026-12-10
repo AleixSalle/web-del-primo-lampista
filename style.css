@@ -137,7 +137,7 @@ a { color: inherit; }
 @media (min-width: 900px) { .dos { grid-template-columns: 1fr 1fr; gap: 56px; } }
 .municipios { columns: 2; column-gap: 24px; margin: 0; padding: 0; list-style: none; }
 .municipios li { padding: 6px 0; break-inside: avoid; }
-.foto { aspect-ratio: 4 / 5; max-width: 420px; border: 2px solid var(--tinta); background: var(--papel-2); display: grid; place-items: center; padding: 20px; text-align: center; }
+.foto { display: block; width: 100%; max-width: 420px; height: auto; border: 2px solid var(--tinta); }
 
 .pregunta { border-top: 1px solid var(--linea-2); }
 .pregunta:last-of-type { border-bottom: 1px solid var(--linea-2); }
