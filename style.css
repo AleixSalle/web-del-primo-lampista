@@ -309,3 +309,68 @@ html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.a
   100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
 }
 
+/* ---------- vídeo en pantalla que se endereza con el scroll ---------- */
+.pantalla-seccion { overflow: hidden; }
+.pantalla-escena { perspective: 1000px; }
+.pantalla-titulo p { margin: 0 0 26px; max-width: 34em; }
+.pantalla {
+  max-width: 980px; margin: 0 auto; padding: 8px;
+  background: var(--tinta); border: 4px solid var(--tinta-2); border-radius: 26px;
+  box-shadow: 0 9px 20px rgba(22, 50, 79, .29), 0 37px 37px rgba(22, 50, 79, .26), 0 84px 50px rgba(22, 50, 79, .15);
+  transform-origin: 50% 0;
+}
+.pantalla-dentro { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #0d1f33; }
+.video { position: relative; display: block; width: 100%; height: 100%; color: #fff; text-decoration: none; }
+.video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: transform .2s ease-out; }
+.video-texto { position: absolute; left: 14px; bottom: 12px; padding: 6px 10px; background: rgba(13, 31, 51, .85); border-radius: 4px; font-weight: 700; font-size: 15px; }
+@media (hover: hover) { .video:hover .video-play { transform: translate(-50%, -50%) scale(1.12); } }
+.video:focus-visible { outline: 3px solid #E9A877; outline-offset: -3px; }
+.video-iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-credito { margin: 18px 0 0; font-size: 14px; color: var(--tinta-2); }
+.animar .pantalla, .animar .pantalla-titulo { will-change: transform; }
+@media (min-width: 769px) { .pantalla { padding: 20px; border-radius: 30px; } }
+
+/* ---------- reseñas en columnas que se desplazan en 3D (versión HTML/CSS del Marquee) ---------- */
+.testimonio { width: 220px; margin: 0; padding: 14px; background: #fff; border: 2px solid var(--tinta); border-radius: 8px; }
+.testimonio-quien { display: flex; align-items: center; gap: 10px; }
+.testimonio-ini { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tinta); color: #fff; font: 700 14px/1 var(--texto); }
+.marquee-col2 .testimonio-ini, .marquee-col4 .testimonio-ini { background: var(--cobre-txt); }
+.testimonio figcaption { display: flex; flex-direction: column; font-size: 14px; line-height: 1.25; }
+.testimonio figcaption span { font-size: 13px; color: var(--tinta-2); }
+.testimonio blockquote { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
+
+/* sin animación (o con "reducir movimiento"): rejilla normal con una sola copia */
+.marquee-3d { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.marquee, .marquee-grupo { display: contents; }
+.marquee-grupo[aria-hidden], .marquee-col2, .marquee-col3, .marquee-col4, .marquee-pausa { display: none; }
+.marquee-3d .testimonio { width: auto; }
+
+.animar .marquee-marco {
+  --gap: 14px; position: relative; height: 420px; margin: 8px 0 12px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  perspective: 320px; border: 2px solid var(--tinta); border-radius: 8px; background: var(--papel-2);
+}
+.animar .marquee-3d {
+  display: flex; gap: var(--gap);
+  transform: translateX(-40px) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg);
+}
+.animar .marquee { display: flex; flex-direction: column; gap: var(--gap); height: 420px; }
+.animar .marquee-grupo, .animar .marquee-grupo[aria-hidden] { display: flex; flex-direction: column; gap: var(--gap); flex: none; animation: subir 40s linear infinite; }
+.animar .marquee-reves .marquee-grupo { animation-direction: reverse; }
+.animar .marquee-col2, .animar .marquee-col3, .animar .marquee-col4 { display: flex; }
+.animar .marquee-3d .testimonio { width: 200px; }
+.animar .marquee-marco:hover .marquee-grupo,
+.animar .marquee-marco:focus-within .marquee-grupo,
+.animar .pausado .marquee-grupo { animation-play-state: paused; }
+.animar .marquee-marco::before, .animar .marquee-marco::after { content: ""; position: absolute; left: 0; right: 0; height: 22%; z-index: 1; pointer-events: none; }
+.animar .marquee-marco::before { top: 0; background: linear-gradient(var(--papel-2), transparent); }
+.animar .marquee-marco::after { bottom: 0; background: linear-gradient(transparent, var(--papel-2)); }
+.animar .marquee-pausa { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; margin-bottom: 8px; background: none; border: 2px solid var(--tinta); border-radius: 6px; color: var(--tinta); font: 600 15px/1 var(--texto); cursor: pointer; }
+@keyframes subir { to { transform: translateY(calc(-100% - var(--gap))); } }
+@media (max-width: 700px) {
+  .animar .marquee-col4 { display: none; }
+  .animar .marquee-3d { transform: translateX(-10px) translateZ(-90px) rotateX(18deg) rotateY(-8deg) rotateZ(16deg); }
+  .animar .marquee-3d .testimonio { width: 170px; }
+}
+
