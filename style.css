@@ -346,46 +346,12 @@ html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.a
 .animar .pantalla, .animar .pantalla-titulo { will-change: transform; }
 @media (min-width: 769px) { .pantalla { padding: 20px; border-radius: 30px; } }
 
-/* ---------- reseñas en columnas que se desplazan en 3D (versión HTML/CSS del Marquee) ---------- */
-.testimonio { width: 220px; margin: 0; padding: 14px; background: #fff; border: 2px solid var(--tinta); border-radius: 8px; }
+/* ---------- reseñas: rejilla quieta, se leen todas sin esperar ---------- */
+.resenas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 8px 0 16px; }
+.testimonio { margin: 0; padding: 14px; background: #fff; border: 2px solid var(--tinta); border-radius: 8px; }
 .testimonio-quien { display: flex; align-items: center; gap: 10px; }
 .testimonio-ini { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tinta); color: #fff; font: 700 14px/1 var(--texto); }
-.marquee-col2 .testimonio-ini, .marquee-col4 .testimonio-ini { background: var(--cobre-txt); }
+.testimonio:nth-child(even) .testimonio-ini { background: var(--cobre-txt); }
 .testimonio figcaption { display: flex; flex-direction: column; font-size: 14px; line-height: 1.25; }
 .testimonio figcaption span { font-size: 13px; color: var(--tinta-2); }
 .testimonio blockquote { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
-
-/* sin animación (o con "reducir movimiento"): rejilla normal con una sola copia */
-.marquee-3d { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.marquee, .marquee-grupo { display: contents; }
-.marquee-grupo[aria-hidden], .marquee-col2, .marquee-col3, .marquee-col4, .marquee-pausa { display: none; }
-.marquee-3d .testimonio { width: auto; }
-
-.animar .marquee-marco {
-  --gap: 14px; position: relative; height: 420px; margin: 8px 0 12px;
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
-  perspective: 320px; border: 2px solid var(--tinta); border-radius: 8px; background: var(--papel-2);
-}
-.animar .marquee-3d {
-  display: flex; gap: var(--gap);
-  transform: translateX(-40px) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg);
-}
-.animar .marquee { display: flex; flex-direction: column; gap: var(--gap); height: 420px; }
-.animar .marquee-grupo, .animar .marquee-grupo[aria-hidden] { display: flex; flex-direction: column; gap: var(--gap); flex: none; animation: subir 40s linear infinite; }
-.animar .marquee-reves .marquee-grupo { animation-direction: reverse; }
-.animar .marquee-col2, .animar .marquee-col3, .animar .marquee-col4 { display: flex; }
-.animar .marquee-3d .testimonio { width: 200px; }
-.animar .marquee-marco:hover .marquee-grupo,
-.animar .marquee-marco:focus-within .marquee-grupo,
-.animar .pausado .marquee-grupo { animation-play-state: paused; }
-.animar .marquee-marco::before, .animar .marquee-marco::after { content: ""; position: absolute; left: 0; right: 0; height: 22%; z-index: 1; pointer-events: none; }
-.animar .marquee-marco::before { top: 0; background: linear-gradient(var(--papel-2), transparent); }
-.animar .marquee-marco::after { bottom: 0; background: linear-gradient(transparent, var(--papel-2)); }
-.animar .marquee-pausa { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; margin-bottom: 8px; background: none; border: 2px solid var(--tinta); border-radius: 6px; color: var(--tinta); font: 600 15px/1 var(--texto); cursor: pointer; }
-@keyframes subir { to { transform: translateY(calc(-100% - var(--gap))); } }
-@media (max-width: 700px) {
-  .animar .marquee-col4 { display: none; }
-  .animar .marquee-3d { transform: translateX(-10px) translateZ(-90px) rotateX(18deg) rotateY(-8deg) rotateZ(16deg); }
-  .animar .marquee-3d .testimonio { width: 170px; }
-}
-
