@@ -113,3 +113,32 @@ body {
     text-align: center;
     padding: 1.5rem;
 }
+.servicios {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.servicios h2 {
+    color: var(--color-primario);
+    margin-bottom: 2rem;
+}
+
+.servicios-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.servicio {
+    background-color: var(--color-fondo);
+    border-top: 4px solid var(--color-acento);
+    border-radius: 6px;
+    padding: 1.5rem;
+}
+
+.servicio h3 {
+    color: var(--color-primario);
+    margin-bottom: 0.5rem;
+}
