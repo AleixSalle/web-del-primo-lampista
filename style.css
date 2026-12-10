@@ -328,13 +328,15 @@ html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.a
 .pantalla-seccion { overflow: hidden; }
 .pantalla-escena { perspective: 1000px; }
 .pantalla-titulo p { margin: 0 0 26px; max-width: 34em; }
+/* 640 px: el tamaño estándar de un vídeo incrustado (640 × 360) y casi el ancho del texto
+   de la sección, así acompaña al contenido sin quitarle protagonismo al botón de llamar. */
 .pantalla {
-  max-width: 980px; margin: 0 auto; padding: 8px;
-  background: var(--tinta); border: 4px solid var(--tinta-2); border-radius: 26px;
-  box-shadow: 0 9px 20px rgba(22, 50, 79, .29), 0 37px 37px rgba(22, 50, 79, .26), 0 84px 50px rgba(22, 50, 79, .15);
+  max-width: 640px; margin: 0; padding: 8px;
+  background: var(--tinta); border: 4px solid var(--tinta-2); border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(22, 50, 79, .25), 0 22px 26px rgba(22, 50, 79, .18);
   transform-origin: 50% 0;
 }
-.pantalla-dentro { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #0d1f33; }
+.pantalla-dentro { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 13px; background: #0d1f33; }
 .video { position: relative; display: block; width: 100%; height: 100%; color: #fff; text-decoration: none; }
 .video img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: transform .2s ease-out; }
@@ -344,7 +346,6 @@ html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.a
 .video-iframe { display: block; width: 100%; height: 100%; border: 0; }
 .video-credito { margin: 18px 0 0; font-size: 14px; color: var(--tinta-2); }
 .animar .pantalla, .animar .pantalla-titulo { will-change: transform; }
-@media (min-width: 769px) { .pantalla { padding: 20px; border-radius: 30px; } }
 
 /* ---------- reseñas en columnas que se desplazan en 3D (versión HTML/CSS del Marquee) ---------- */
 .testimonio { width: 220px; margin: 0; padding: 14px; background: #fff; border: 2px solid var(--tinta); border-radius: 8px; }
