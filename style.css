@@ -271,3 +271,41 @@ html:not(.animar) { scroll-behavior: auto; }
 
 /* sin animación: todo en su estado final */
 html:not(.animar) .boton::before, html:not(.animar) .averia::before, html:not(.animar) .descuento-boton::before { transition: none; }
+
+/* ---------- pop-up de la oferta ---------- */
+.oferta {
+  width: min(92vw, 380px); padding: 0; overflow: visible;
+  border: 2px solid var(--tinta); border-radius: 8px;
+  background: var(--papel); color: var(--tinta);
+}
+.oferta::backdrop { background: rgba(22, 50, 79, .55); }
+.oferta-dentro { position: relative; padding: 30px 22px 22px; text-align: center; }
+.oferta-cerrar {
+  position: absolute; top: 4px; right: 4px; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: none; color: var(--tinta);
+  font-size: 30px; line-height: 1; cursor: pointer;
+}
+.oferta-etiqueta { margin: 0; font: 700 13px/1 var(--texto); letter-spacing: .08em; text-transform: uppercase; color: var(--cobre-txt); }
+.oferta-cifra { position: relative; display: inline-block; margin: 10px 0 0; font-family: var(--titular); font-stretch: 75%; font-weight: 700; font-size: 92px; line-height: 1; }
+.oferta-texto { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+.oferta-cond { margin: 0 0 20px; font-size: 14px; color: var(--tinta-2); }
+.oferta .botones { max-width: none; }
+.oferta .boton { min-height: 54px; font-size: 17px; }
+
+/* salpicadura de gotas (en vez de confeti) */
+.salpicadura { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.salpicadura i {
+  position: absolute; left: -5px; top: -7px; width: 10px; height: 14px;
+  background: var(--agua); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  opacity: 0;
+}
+.salpicadura i.clara { background: #8DB7DA; }
+.animar .oferta[open] { animation: aparecer .3s ease-out; }
+.animar .oferta[open] .salpicadura i { animation: salpicar .9s var(--d) cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes aparecer { from { opacity: 0; transform: scale(.94); } }
+@keyframes salpicar {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scale(.4); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+}
+
