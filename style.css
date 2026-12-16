@@ -50,6 +50,13 @@ a { color: inherit; }
 .marca { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
 .marca svg { flex: none; }
 .marca b { font-family: var(--titular); font-stretch: 75%; font-size: 22px; text-transform: uppercase; }
+/* Volver arriba: va dentro de la cabecera, que ya es sticky y está siempre a la vista. Se coloca con
+   position: absolute en su esquina y el padding le reserva el hueco, así no tapa ningún contenido. */
+.subir { position: absolute; top: 8px; right: max(12px, calc(50% - 548px)); display: grid; place-items: center; width: 44px; height: 44px; }
+.cabecera .contenedor { padding-right: 68px; }
+/* en pantallas muy estrechas el nombre encoge un poco para seguir en una línea */
+.marca { line-height: 1.1; }
+.marca b { font-size: clamp(16px, 5.8vw, 22px); }
 .cabecera-tel { display: none; text-decoration: none; font-family: var(--titular); font-stretch: 75%; font-size: 26px; font-weight: 700; }
 .cabecera-tel span:first-child { font: 600 13px/1 var(--texto); margin-right: 8px; }
 @media (min-width: 900px) { .cabecera-tel { display: block; } }
