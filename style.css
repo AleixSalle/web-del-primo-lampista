@@ -53,6 +53,14 @@ a { color: inherit; }
 .cabecera-tel { display: none; text-decoration: none; font-family: var(--titular); font-stretch: 75%; font-size: 26px; font-weight: 700; }
 .cabecera-tel span:first-child { font: 600 13px/1 var(--texto); margin-right: 8px; }
 @media (min-width: 900px) { .cabecera-tel { display: block; } }
+.marca-texto { line-height: 1.1; }
+.marca-texto b, .marca-texto small { display: block; }
+.marca-texto small { font-size: 13px; }
+
+/* menú: flex-wrap reparte los enlaces en las filas que hagan falta, sin media queries */
+.menu { border-bottom: 2px solid var(--tinta); }
+.menu ul { display: flex; flex-wrap: wrap; gap: 0 20px; padding-top: 4px; padding-bottom: 4px; list-style: none; }
+.menu a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* ---------- franja de descuento (no bloquea nada) ---------- */
 .descuento { background: var(--cobre-txt); color: #fff; }
