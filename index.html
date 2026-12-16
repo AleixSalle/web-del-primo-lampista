@@ -247,6 +247,29 @@
             </div>
         </section>
 
+        <!-- Presupuesto: simulación. Los campos no llevan "name", así que no se envía ningún dato -->
+        <section class="seccion" id="presupuesto">
+            <div class="contenedor">
+                <h2 class="titular">Pide presupuesto</h2>
+                <p class="entrada" id="formulario-aviso"><strong>Este formulario es una simulación:</strong> no envía ni guarda nada. Pruébalo con datos inventados.</p>
+                <form class="formulario" action="simulacion.html" aria-describedby="formulario-aviso" autocomplete="off">
+                    <p><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" required maxlength="60"></p>
+                    <p><label for="f-correo">Correo electrónico</label><input id="f-correo" type="email" required placeholder="nombre@correo.example"></p>
+                    <p><label for="f-servicio">Tipo de servicio</label>
+                        <select id="f-servicio" required>
+                            <option value="">Elige uno</option>
+                            <option>Avería eléctrica</option>
+                            <option>Instalación eléctrica</option>
+                            <option>Avería de fontanería</option>
+                            <option>Instalación de fontanería</option>
+                        </select></p>
+                    <p><label for="f-descripcion">Qué pasa</label><textarea id="f-descripcion" rows="5" required minlength="10" maxlength="600"></textarea></p>
+                    <p>Todos los campos son obligatorios.</p>
+                    <button class="boton boton-llamar" type="submit">Probar el formulario</button>
+                </form>
+            </div>
+        </section>
+
         <!-- Cierre -->
         <section class="seccion cierre">
             <div class="contenedor">
