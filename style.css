@@ -156,6 +156,11 @@ a { color: inherit; }
 .cierre { background: var(--tinta); color: #fff; border-bottom: 0; }
 .cierre .boton-llamar { background: #fff; color: var(--tinta); border-color: #fff; --agua-relleno: #CFE0EE; }
 .cierre .boton-wa { background: transparent; color: #fff; border-color: #fff; --agua-relleno: #2A5683; }
+.contacto { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 30px 0 0; }
+.contacto div { flex: 1 1 220px; }
+.contacto dt { font-weight: 700; }
+.contacto dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.contacto-nota { margin: 22px 0 0; font-size: 14px; }
 .cierre .ph { outline-color: #E9A877; }
 
 .pie { padding: 28px 0 36px; font-size: 14px; color: var(--tinta-2); }
