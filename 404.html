@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página no encontrada · Lampistería del Primo</title>
+    <script>
+        // Las animaciones solo se activan si el sistema no pide reducir movimiento
+        // (en la maqueta también con #anim, para poder enseñarlas).
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash === '#anim') {
+            document.documentElement.classList.add('animar');
+        }
+    </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Crect x=%221.5%22 y=%221.5%22 width=%2231%22 height=%2231%22 fill=%22%23F4EFE6%22 stroke=%22%2316324F%22 stroke-width=%223%22/%3E%3Cpath d=%22M8 25V15h10v-5h8%22 fill=%22none%22 stroke=%22%23B4622D%22 stroke-width=%224%22/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,12 +25,54 @@
         </div>
     </header>
 
-    <main class="seccion">
+    <main class="seccion error">
         <div class="contenedor">
-            <h1 class="titular">Esta página no existe</h1>
-            <p class="entrada">Puede que el enlace esté mal escrito o que la página ya no esté aquí.</p>
-            <div class="botones">
-                <a class="boton boton-llamar" href="index.html">Volver a la portada</a>
+            <svg class="tuberias" viewBox="30 92 900 462" role="img" aria-label="404, hecho con tuberías de cobre. La última gotea.">
+                <defs>
+                    <path id="tubo-4" d="M281 492V175H246Q214 175 196 202L104 328Q84 364 122 364H322"/>
+                    <path id="tubo-0" d="M443 173H511Q571 173 571 233V411Q571 471 511 471H443Q383 471 383 411V233Q383 173 443 173Z"/>
+                    <path id="grifo" d="M816 364H840Q874 364 874 396"/>
+                    <!-- todos los tubos juntos: se pintan tres veces, cada vez más finos, para dar el borde, el cobre y el brillo -->
+                    <g id="tubos" fill="none" stroke-linejoin="round"><use href="#tubo-4"/><use href="#tubo-0"/><use href="#tubo-4" x="535"/><use href="#grifo"/></g>
+                    <g id="abrazaderas-4">
+                        <rect x="251" y="196" width="60" height="14" rx="4"/><rect x="251" y="391" width="60" height="14" rx="4"/><rect x="251" y="323" width="60" height="14" rx="4"/><rect x="250" y="477.5" width="62" height="17" rx="4"/>
+                        <rect x="251" y="145" width="14" height="60" rx="4"/><rect x="115" y="334" width="14" height="60" rx="4"/>
+                        <rect x="167" y="193" width="60" height="14" rx="4" transform="rotate(34 197 200)"/><rect x="83" y="308" width="60" height="14" rx="4" transform="rotate(36 113 315)"/>
+                    </g>
+                </defs>
+                <!-- cotas, como en un plano -->
+                <path d="M150 113H281M379 113H577M695 113H827M87 537H302M371 537H587M625 537H868M42 154V483M918 158V410M150 106v14M281 106v14M379 106v14M577 106v14M695 106v14M827 106v14M87 530v14M302 530v14M371 530v14M587 530v14M625 530v14M868 530v14M35 154h14M35 483h14M911 158h14M911 410h14" fill="none" stroke="#16324F" stroke-opacity=".35" stroke-width="2"/>
+                <use href="#tubos" stroke="#16324F" stroke-width="54"/>
+                <use href="#tubos" stroke="#B4622D" stroke-width="46"/>
+                <use href="#tubos" stroke="#D07C40" stroke-width="28" x="-4" y="-4"/>
+                <use href="#tubos" stroke="#EDB07C" stroke-width="6" x="-10" y="-10"/>
+                <g fill="#C8713A" stroke="#16324F" stroke-width="4">
+                    <use href="#abrazaderas-4"/>
+                    <rect x="318" y="334" width="16" height="60" rx="4"/>
+                    <g>
+                        <rect x="354" y="233" width="58" height="14" rx="4"/><rect x="542" y="233" width="58" height="14" rx="4"/><rect x="354" y="396" width="58" height="14" rx="4"/><rect x="542" y="396" width="58" height="14" rx="4"/>
+                        <rect x="463.5" y="144" width="13" height="58" rx="4"/><rect x="477.5" y="144" width="13" height="58" rx="4"/><rect x="463.5" y="442" width="13" height="58" rx="4"/><rect x="477.5" y="442" width="13" height="58" rx="4"/>
+                    </g>
+                    <use href="#abrazaderas-4" x="535"/>
+                    <rect x="842" y="334" width="14" height="60" rx="4"/><rect x="847" y="388.5" width="54" height="15" rx="4"/>
+                </g>
+                <!-- charco y gotas -->
+                <g stroke="#16324F" stroke-width="3">
+                    <path d="M842 510c-4-8 12-13 26-11 14-5 40-2 46 6 8 8-10 14-24 12-16 5-44 2-48-7z" fill="#4A97D3"/>
+                    <ellipse class="onda" cx="876" cy="508" rx="22" ry="5" fill="none" stroke="#fff" stroke-width="2.5"/>
+                    <g transform="translate(874 410)" fill="#4A97D3">
+                        <path class="gota-404 gota-404-dos" d="M0 0C6 11 11 17 11 24a11 11 0 0 1-22 0C-11 17-6 11 0 0z"/>
+                        <path class="gota-404" d="M0 0C6 11 11 17 11 24a11 11 0 0 1-22 0C-11 17-6 11 0 0z"/>
+                    </g>
+                    <g fill="#4A97D3" stroke-width="2"><circle class="chispa chispa-izq" cx="866" cy="500" r="4"/><circle class="chispa" cx="884" cy="500" r="4"/></g>
+                </g>
+            </svg>
+            <div class="error-texto">
+                <h1 class="titular">Esta página no existe</h1>
+                <p class="entrada">Puede que el enlace esté mal escrito o que la página ya no esté aquí.</p>
+                <div class="botones">
+                    <a class="boton boton-llamar" href="index.html">Volver a la portada</a>
+                </div>
             </div>
         </div>
     </main>

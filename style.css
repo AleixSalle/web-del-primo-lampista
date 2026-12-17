@@ -62,6 +62,42 @@ a { color: inherit; }
 .campana-cond { font-size: 13px; }
 .campana-boton { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--papel); color: var(--tinta); border-radius: 6px; font-weight: 700; text-decoration: none; }
 
+/* ---------- página 404: el número con tuberías de cobre y una gotera ---------- */
+.error {
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.error .contenedor { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; } /* en móvil, el texto baja solo */
+.tuberias { flex: 2 1 480px; min-width: 0; max-width: 100%; height: auto; }
+.error-texto { flex: 1 1 280px; }
+.error h1 { margin: 0 0 14px; font-size: clamp(32px, 7vw, 46px); }
+/* Sin animación queda como un dibujo: dos gotas y el charco. */
+.gota-404 { transform-box: fill-box; transform-origin: 50% 0; }
+.gota-404-dos { transform: translateY(46px); }
+.onda, .chispa { opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* Cada gota tarda 2,4 s. La segunda va a medio camino, así cae una cada 1,2 s y la onda sale justo entonces. */
+.animar .gota-404 { animation: gotear-404 2.4s linear infinite; }
+.animar .gota-404-dos { animation-delay: -1.2s; }
+.animar .onda { animation: onda 1.2s .6s ease-out infinite; }
+.animar .chispa { animation: chispa 1.2s .6s ease-out infinite; }
+.chispa { --lado: 14px; }
+.chispa-izq { --lado: -14px; }
+@keyframes gotear-404 {
+  0% { opacity: 0; transform: scale(.2); }
+  10% { opacity: 1; }
+  45% { transform: scale(1); animation-timing-function: ease-in; }
+  74% { opacity: 1; transform: translateY(72px); }
+  75%, 100% { opacity: 0; transform: translateY(72px); }
+}
+@keyframes onda { from { opacity: .9; transform: scale(.2); } 70%, to { opacity: 0; transform: scale(1.5); } }
+@keyframes chispa {
+  from { opacity: 1; transform: none; }
+  25% { transform: translate(calc(var(--lado) * .6), -16px); }
+  45%, to { opacity: 0; transform: translate(var(--lado), 2px); }
+}
+
 /* ---------- portada ---------- */
 .portada {
   border-bottom: 2px solid var(--tinta);
