@@ -161,6 +161,8 @@ a { color: inherit; }
 .municipios { columns: 2; column-gap: 24px; margin: 0; padding: 0; list-style: none; }
 .municipios li { padding: 6px 0; break-inside: avoid; }
 .foto { display: block; width: 100%; max-width: 420px; height: auto; border: 2px solid var(--tinta); }
+.foto-marco { margin: 0; }
+.foto-marco figcaption { max-width: 420px; margin-top: 8px; font-size: 15px; color: var(--tinta-2); }
 
 .colaboradores { display: flex; flex-wrap: wrap; gap: 24px 48px; }
 .colaboradores article { flex: 1 1 260px; padding-left: 18px; border-left: 6px solid var(--cobre); }
