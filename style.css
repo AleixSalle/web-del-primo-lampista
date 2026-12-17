@@ -98,6 +98,7 @@ a { color: inherit; }
 /* esquema del hero: cuenta el proceso */
 .esquema { margin: 0; border: 2px solid var(--tinta); background: var(--papel); }
 .esquema svg { display: block; width: 100%; height: auto; }
+.esquema-etiqueta { padding: 8px 12px; border-bottom: 2px solid var(--tinta); font-size: 14px; font-weight: 600; line-height: 1.2; }
 .historia { display: flex; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--tinta); }
 .historia li { flex: 1; padding: 10px 12px; font: 700 15px/1.2 var(--texto); }
 .historia li + li { border-left: 2px solid var(--tinta); }
