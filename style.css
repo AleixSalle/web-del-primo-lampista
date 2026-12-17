@@ -118,6 +118,8 @@ a { color: inherit; }
 .tabla thead th { background: var(--tinta); color: #fff; }
 .tabla tbody th { font-weight: 600; }
 
+.servicios-ir { margin: 0 0 14px; }
+.servicios-ir a { display: inline-block; padding: 9px 0; margin-left: 12px; }
 .servicios { display: flex; flex-wrap: wrap; gap: 20px; }
 .servicios-grupo { flex: 1 1 260px; min-width: 0; padding: 20px; border: 2px solid var(--tinta); background: var(--papel-2); }
 .servicios-grupo h3 { margin: 0 0 12px; }
